@@ -1,0 +1,471 @@
+/* =========================================================
+   ELVORA POS — Complete Multi-Device Responsive Rules
+   Breakpoints:
+     - Laptop / Small Desktop : 1025px – 1366px
+     - Tablet Landscape/Portrait: 641px – 1024px
+     - Mobile Card-Tables     : <= 768px
+     - Mobile                 : <= 640px
+     - Small Mobile           : <= 420px
+   ========================================================= */
+
+/* Laptop / Compact Desktop (<= 1366px) */
+@media (max-width: 1366px) {
+  :root {
+    --sidebar-width: 232px;
+    --topbar-height: 66px;
+  }
+
+  .topbar {
+    padding: 10px 20px;
+  }
+
+  .main-content {
+    padding: 20px 20px 32px;
+  }
+
+  .pos-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 16px;
+  }
+
+  .pos-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+  }
+}
+
+/* Small Laptop / Large Tablet (<= 1180px) */
+@media (max-width: 1180px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pos-layout {
+    grid-template-columns: minmax(0, 1fr) 315px;
+  }
+}
+
+/* Tablet & Below (<= 1024px): Slide-over Drawer Sidebar + Stacked POS */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: min(290px, 84vw);
+    flex: none;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.is-mobile-nav-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sidebar-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background-color: rgba(20, 20, 19, 0.52);
+    backdrop-filter: blur(2px);
+  }
+
+  .sidebar-close-btn,
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-collapse-btn {
+    display: none;
+  }
+
+  /* Restore full labels inside mobile/tablet drawer even if desktop rail was collapsed */
+  .app-shell.is-sidebar-collapsed .brand-text,
+  .app-shell.is-sidebar-collapsed .store-status-text {
+    display: flex;
+  }
+
+  .app-shell.is-sidebar-collapsed .nav-label,
+  .app-shell.is-sidebar-collapsed .nav-badge {
+    display: initial;
+  }
+
+  .app-shell.is-sidebar-collapsed .sidebar-header {
+    justify-content: space-between;
+    padding-inline: 18px;
+  }
+
+  .app-shell.is-sidebar-collapsed .nav-item,
+  .app-shell.is-sidebar-collapsed .sidebar-reset-btn,
+  .app-shell.is-sidebar-collapsed .store-status-card {
+    justify-content: flex-start;
+    padding-inline: 14px;
+  }
+
+  .pos-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pos-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  }
+
+  .pos-cart-panel {
+    position: static;
+    max-block-size: none;
+  }
+
+  /* Floating Cart Quick-Jump Bar on Tablet & Mobile */
+  .pos-mobile-cart-bar:not([hidden]) {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 20;
+    margin-block-start: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--ink-primary);
+    color: #ffffff;
+    border: 1px solid rgba(197, 155, 67, 0.45);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pos-mobile-cart-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  .pos-mobile-cart-meta strong {
+    font-size: 1.05rem;
+    color: var(--gold-500);
+  }
+
+  .reports-charts-grid,
+  .reports-tables-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-filters {
+    flex-basis: 100%;
+  }
+}
+
+/* Responsive Data Tables -> Clean Stacked Cards (<= 768px) */
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: visible;
+  }
+
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .data-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .data-table tbody tr {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    padding: 8px 12px;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .data-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-block-end: 1px dashed var(--border-subtle);
+    text-align: end;
+    font-size: 0.86rem;
+    word-break: break-word;
+  }
+
+  .data-table td:last-child {
+    border-block-end: none;
+    padding-block-start: 10px;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    text-align: start;
+    flex-shrink: 0;
+  }
+
+  /* Product cell layout inside mobile card */
+  .data-table td[data-label="Product"] {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .data-table td[data-label="Product"]::before {
+    display: none;
+  }
+
+  .product-cell {
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+
+  .data-table td[colspan] {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .data-table td[colspan]::before {
+    display: none;
+  }
+
+  .col-actions {
+    text-align: start;
+  }
+
+  .row-actions {
+    inline-size: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .data-table-compact tbody {
+    padding: 0;
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 14px;
+    gap: 10px;
+    min-block-size: 60px;
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .page-title {
+    font-size: 1.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .main-content {
+    padding: 14px 12px 28px;
+  }
+
+  .user-info {
+    display: none;
+  }
+
+  .user-profile {
+    padding: 3px;
+  }
+
+  .topbar-pos-btn span {
+    display: none;
+  }
+
+  .topbar-pos-btn {
+    padding-inline: 10px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-block-end: 14px;
+  }
+
+  .kpi-card {
+    padding: 14px 16px;
+  }
+
+  .chart-container {
+    min-block-size: 0;
+    padding: 12px 12px 14px;
+  }
+
+  .pos-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pos-card-category,
+  .pos-card-stock-tag {
+    font-size: 0.65rem;
+    padding: 2px 7px;
+  }
+
+  .pos-card-body {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .pos-card-title {
+    font-size: 0.86rem;
+  }
+
+  .pos-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .pos-card-footer .btn {
+    inline-size: 100%;
+  }
+
+  .stack-list-item {
+    flex-wrap: wrap;
+  }
+
+  .form-grid,
+  .order-edit-summary-grid,
+  .detail-dl {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-hero {
+    flex-direction: column;
+  }
+
+  .filter-select-group,
+  .filter-date-group {
+    flex: 1 1 100%;
+  }
+
+  .section-toolbar > .btn {
+    inline-size: 100%;
+  }
+
+  .panel-header {
+    padding: 14px 14px 12px;
+  }
+
+  .panel-body {
+    padding: 12px 14px 14px;
+  }
+
+  .modal-sm,
+  .modal-md,
+  .modal-lg {
+    inline-size: calc(100vw - 16px);
+  }
+
+  .modal-body,
+  .modal-form {
+    padding: 14px;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 auto;
+  }
+
+  .image-input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .order-add-item-bar {
+    flex-basis: 100%;
+    max-inline-size: 100%;
+  }
+
+  .discount-controls {
+    flex-wrap: wrap;
+  }
+
+  .pos-mobile-cart-bar:not([hidden]) {
+    padding: 10px 12px;
+  }
+}
+
+/* Extra-Small Phones (<= 400px) */
+@media (max-width: 400px) {
+  .pos-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pos-card-footer {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .pos-card-footer .btn {
+    inline-size: auto;
+  }
+
+  .category-pills {
+    gap: 6px;
+  }
+
+  .pill-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Coarse pointers (Touch devices) */
+@media (pointer: coarse) {
+  .btn,
+  .nav-item,
+  .pill-btn,
+  .icon-btn {
+    min-block-size: 44px;
+  }
+
+  .qty-btn {
+    inline-size: 38px;
+    block-size: 38px;
+  }
+}

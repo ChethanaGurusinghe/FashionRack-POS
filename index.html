@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ELVORA POS — Professional Clothing Store Point of Sale, Inventory, Customer, Order, and Sales Reporting System.">
+  <title>Dashboard | ELVORA POS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Sidebar Backdrop (Mobile/Tablet Drawer) -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav-link="dashboard" aria-label="ELVORA POS Home">
+          <img src="assets/icons/logo.svg" alt="" class="brand-logo" width="40" height="40">
+          <div class="brand-text">
+            <span class="brand-name">ELVORA</span>
+            <span class="brand-tag">POS ATELIER</span>
+          </div>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+              <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+              </svg>
+              <span class="nav-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="pos">
+              <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              <span class="nav-label">Point of Sale</span>
+              <span class="nav-badge nav-badge-gold" id="nav-cart-badge" hidden>0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="products">
+              <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+              </svg>
+              <span class="nav-label">Products</span>
+              <span class="nav-badge nav-badge-warn" id="nav-lowstock-badge" hidden>0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="customers">
+              <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span class="nav-label">Customers</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="orders">
+              <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span class="nav-label">Orders</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-view="reports">
+              <svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span class="nav-label">Reports</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="store-status-card">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="store-status-text">
+            <strong>Flagship Boutique</strong>
+            <span>Demo Store Active</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm sidebar-reset-btn" id="reset-demo-btn" title="Restore initial sample products, customers, and orders">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span class="nav-label">Reset Demo Data</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm sidebar-collapse-btn" id="sidebar-collapse-btn" aria-expanded="true" aria-label="Collapse sidebar">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          <span class="nav-label">Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="page-header-meta">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <span>ELVORA POS</span>
+              <span aria-hidden="true" class="breadcrumb-sep">/</span>
+              <span id="breadcrumb-current">Dashboard</span>
+            </nav>
+            <h1 id="main-heading" class="page-title" tabindex="-1">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-gold btn-sm topbar-pos-btn" id="topbar-quick-pos">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span>New Sale</span>
+          </button>
+
+          <div class="user-profile" aria-label="Logged in demo user">
+            <div class="user-avatar" aria-hidden="true">NP</div>
+            <div class="user-info">
+              <span class="user-name">Nadia Perera</span>
+              <span class="user-role">Store Manager (Demo)</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Views Container -->
+      <main id="main-content" class="main-content">
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section is-active" aria-label="Dashboard">
+          <div class="kpi-grid" id="dashboard-kpis">
+            <article class="kpi-card kpi-card-accent">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Sales Revenue</span>
+                <span class="kpi-icon-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-revenue">$0.00</p>
+              <p class="kpi-sub" id="kpi-revenue-sub">From 0 completed orders</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Orders</span>
+                <span class="kpi-icon-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-orders">0</p>
+              <p class="kpi-sub" id="kpi-orders-sub">0 today</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Products</span>
+                <span class="kpi-icon-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-products">0</p>
+              <p class="kpi-sub" id="kpi-products-sub">0 total units in stock</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Customers</span>
+                <span class="kpi-icon-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-customers">0</p>
+              <p class="kpi-sub" id="kpi-customers-sub">Registered profiles</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel panel-chart">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Sales Overview</h2>
+                  <p class="panel-subtitle">Completed revenue over the last 7 days</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-view="reports">Full Reports</button>
+              </div>
+              <div class="chart-container" id="dashboard-sales-chart" aria-label="7-day sales revenue bar chart"></div>
+            </article>
+
+            <article class="panel panel-low-stock">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Low Stock Alerts</h2>
+                  <p class="panel-subtitle">Items with 5 or fewer units left</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-view="products">Manage Stock</button>
+              </div>
+              <div class="panel-body" id="dashboard-low-stock"></div>
+            </article>
+
+            <article class="panel panel-recent-orders">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Orders</h2>
+                  <p class="panel-subtitle">Latest store transactions</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-view="orders">View All</button>
+              </div>
+              <div class="table-responsive" id="dashboard-recent-orders"></div>
+            </article>
+
+            <article class="panel panel-best-sellers">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Best Selling Products</h2>
+                  <p class="panel-subtitle">Ranked by units sold</p>
+                </div>
+              </div>
+              <div class="panel-body" id="dashboard-best-sellers"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. POINT OF SALE VIEW -->
+        <section id="view-pos" class="view-section" aria-label="Point of Sale" hidden>
+          <div class="pos-layout">
+            <!-- Left: Product Catalog -->
+            <div class="pos-catalog">
+              <div class="pos-toolbar">
+                <div class="search-field">
+                  <label for="pos-search" class="visually-hidden">Search products by name or SKU</label>
+                  <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <input type="search" id="pos-search" class="input" placeholder="Search garments by name or SKU...">
+                </div>
+
+                <div class="category-pills" role="group" aria-label="Filter products by category">
+                  <button type="button" class="pill-btn is-active" data-pos-category="All" aria-pressed="true">All</button>
+                  <button type="button" class="pill-btn" data-pos-category="Shirts" aria-pressed="false">Shirts</button>
+                  <button type="button" class="pill-btn" data-pos-category="Pants" aria-pressed="false">Pants</button>
+                  <button type="button" class="pill-btn" data-pos-category="Accessories" aria-pressed="false">Accessories</button>
+                </div>
+              </div>
+
+              <div class="pos-product-grid" id="pos-product-grid"></div>
+            </div>
+
+            <!-- Right: Cart & Checkout -->
+            <aside class="pos-cart-panel" id="pos-cart-panel" aria-label="Shopping Cart and Checkout">
+              <div class="pos-cart-header">
+                <div>
+                  <h2 class="panel-title">Current Order</h2>
+                  <p class="panel-subtitle" id="pos-cart-count-label">0 items in cart</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm text-danger" id="pos-clear-cart-btn">Clear Cart</button>
+              </div>
+
+              <!-- Customer Selector -->
+              <div class="pos-customer-box">
+                <div class="pos-customer-label-row">
+                  <label for="pos-customer-select" class="field-label">Customer</label>
+                  <button type="button" class="link-btn" id="pos-new-customer-btn">+ New Customer</button>
+                </div>
+                <select id="pos-customer-select" class="input select-input"></select>
+              </div>
+
+              <!-- Cart Items -->
+              <div class="pos-cart-items" id="pos-cart-items"></div>
+
+              <!-- Discount & Totals -->
+              <div class="pos-checkout-footer">
+                <div class="discount-box">
+                  <span class="field-label">Discount</span>
+                  <div class="discount-controls">
+                    <div class="segmented-control" role="group" aria-label="Discount type">
+                      <button type="button" class="seg-btn is-active" data-discount-type="percent" aria-pressed="true">% Off</button>
+                      <button type="button" class="seg-btn" data-discount-type="fixed" aria-pressed="false">$ Fixed</button>
+                    </div>
+                    <div class="discount-input-wrap">
+                      <label for="pos-discount-input" class="visually-hidden">Discount value</label>
+                      <input type="number" id="pos-discount-input" class="input" min="0" step="0.01" value="0" placeholder="0">
+                    </div>
+                  </div>
+                  <p class="inline-error" id="pos-discount-error" role="alert" hidden></p>
+                </div>
+
+                <dl class="totals-summary">
+                  <div class="totals-row">
+                    <dt>Subtotal</dt>
+                    <dd id="pos-subtotal">$0.00</dd>
+                  </div>
+                  <div class="totals-row">
+                    <dt id="pos-discount-label">Discount</dt>
+                    <dd id="pos-discount-amount" class="text-gold">-$0.00</dd>
+                  </div>
+                  <div class="totals-row totals-grand">
+                    <dt>Final Total</dt>
+                    <dd id="pos-final-total">$0.00</dd>
+                  </div>
+                </dl>
+
+                <button type="button" class="btn btn-primary btn-lg btn-block" id="pos-checkout-btn" disabled>
+                  Complete Checkout
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Sticky Mobile/Tablet Cart Summary Bar -->
+          <div class="pos-mobile-cart-bar" id="pos-mobile-cart-bar" hidden>
+            <div class="pos-mobile-cart-meta">
+              <span id="pos-mobile-cart-count">0 items</span>
+              <strong id="pos-mobile-cart-total" class="tabular-nums">$0.00</strong>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="pos-jump-cart-btn">View Cart &amp; Checkout</button>
+          </div>
+        </section>
+
+        <!-- 3. PRODUCTS MANAGEMENT VIEW -->
+        <section id="view-products" class="view-section" aria-label="Products Management" hidden>
+          <div class="section-toolbar">
+            <div class="toolbar-filters">
+              <div class="search-field">
+                <label for="products-search" class="visually-hidden">Search products</label>
+                <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="products-search" class="input" placeholder="Search by product name, SKU, or color...">
+              </div>
+
+              <div class="filter-select-group">
+                <label for="products-category-filter" class="visually-hidden">Filter by category</label>
+                <select id="products-category-filter" class="input select-input">
+                  <option value="All">All Categories</option>
+                  <option value="Shirts">Shirts</option>
+                  <option value="Pants">Pants</option>
+                  <option value="Accessories">Accessories</option>
+                </select>
+              </div>
+
+              <div class="filter-select-group">
+                <label for="products-stock-filter" class="visually-hidden">Filter by stock status</label>
+                <select id="products-stock-filter" class="input select-input">
+                  <option value="All">All Stock Levels</option>
+                  <option value="in">In Stock (&gt; 5)</option>
+                  <option value="low">Low Stock (1 - 5)</option>
+                  <option value="out">Out of Stock (0)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="add-product-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Add Product</span>
+            </button>
+          </div>
+
+          <div class="mini-stats-bar" id="products-stats-bar"></div>
+
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="visually-hidden">Product inventory list</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Size / Color</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col" class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="products-table-body"></tbody>
+              </table>
+            </div>
+            <div id="products-empty-state" class="empty-state" hidden></div>
+          </div>
+        </section>
+
+        <!-- 4. CUSTOMERS MANAGEMENT VIEW -->
+        <section id="view-customers" class="view-section" aria-label="Customer Management" hidden>
+          <div class="section-toolbar">
+            <div class="toolbar-filters">
+              <div class="search-field">
+                <label for="customers-search" class="visually-hidden">Search customers</label>
+                <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="customers-search" class="input" placeholder="Search by name, phone, email, or ID...">
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="add-customer-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Add Customer</span>
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="visually-hidden">Registered customers directory</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Customer ID</th>
+                    <th scope="col">Full Name</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Orders / Spent</th>
+                    <th scope="col" class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body"></tbody>
+              </table>
+            </div>
+            <div id="customers-empty-state" class="empty-state" hidden></div>
+          </div>
+        </section>
+
+        <!-- 5. ORDERS MANAGEMENT VIEW -->
+        <section id="view-orders" class="view-section" aria-label="Orders Management" hidden>
+          <div class="section-toolbar">
+            <div class="toolbar-filters">
+              <div class="search-field">
+                <label for="orders-search" class="visually-hidden">Search orders</label>
+                <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="orders-search" class="input" placeholder="Search by Order ID or customer...">
+              </div>
+
+              <div class="filter-select-group">
+                <label for="orders-status-filter" class="visually-hidden">Filter by order status</label>
+                <select id="orders-status-filter" class="input select-input">
+                  <option value="All">All Statuses</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div class="filter-date-group">
+                <label for="orders-date-filter" class="visually-hidden">Filter by order date</label>
+                <input type="date" id="orders-date-filter" class="input" aria-label="Filter by order date">
+                <button type="button" class="btn btn-ghost btn-sm" id="orders-clear-date-btn" hidden>Clear Date</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold" data-goto-view="pos">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Create Order in POS</span>
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="visually-hidden">Store orders history</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Order ID</th>
+                    <th scope="col">Date &amp; Time</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Subtotal</th>
+                    <th scope="col">Discount</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="col-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body"></tbody>
+              </table>
+            </div>
+            <div id="orders-empty-state" class="empty-state" hidden></div>
+          </div>
+        </section>
+
+        <!-- 6. REPORTS VIEW -->
+        <section id="view-reports" class="view-section" aria-label="Sales Reports" hidden>
+          <div class="kpi-grid" id="reports-kpis">
+            <article class="kpi-card kpi-card-accent">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Revenue</span>
+              </div>
+              <p class="kpi-value" id="rep-total-revenue">$0.00</p>
+              <p class="kpi-sub">All-time completed sales</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Completed Orders</span>
+              </div>
+              <p class="kpi-value" id="rep-completed-orders">0</p>
+              <p class="kpi-sub" id="rep-avg-order">Avg. order: $0.00</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Daily Sales (Today)</span>
+              </div>
+              <p class="kpi-value" id="rep-daily-sales">$0.00</p>
+              <p class="kpi-sub" id="rep-daily-count">0 orders today</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Monthly Sales (This Month)</span>
+              </div>
+              <p class="kpi-value" id="rep-monthly-sales">$0.00</p>
+              <p class="kpi-sub" id="rep-monthly-count">0 orders this month</p>
+            </article>
+          </div>
+
+          <div class="reports-charts-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Daily Sales Trend</h2>
+                  <p class="panel-subtitle">Completed revenue over the last 7 days</p>
+                </div>
+              </div>
+              <div class="chart-container" id="reports-daily-chart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Monthly Sales Revenue</h2>
+                  <p class="panel-subtitle">Completed revenue over the last 6 months</p>
+                </div>
+              </div>
+              <div class="chart-container" id="reports-monthly-chart"></div>
+            </article>
+          </div>
+
+          <div class="reports-tables-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Best-Selling Products</h2>
+                  <p class="panel-subtitle">Top garments by units sold and revenue</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <caption class="visually-hidden">Best-selling products ranking</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Rank</th>
+                      <th scope="col">Product</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Units Sold</th>
+                      <th scope="col">Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-bestsellers-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Category Breakdown</h2>
+                  <p class="panel-subtitle">Revenue share across Shirts, Pants &amp; Accessories</p>
+                </div>
+              </div>
+              <div class="panel-body" id="reports-category-breakdown"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Sales History</h2>
+                <p class="panel-subtitle">Completed transactions log</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <caption class="visually-hidden">Completed sales transaction history</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Order ID</th>
+                    <th scope="col">Date &amp; Time</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Discount</th>
+                    <th scope="col">Final Total</th>
+                    <th scope="col" class="col-actions">Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-history-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NATIVE DIALOG MODALS
+       ========================================================= -->
+
+  <!-- Add / Edit Product Dialog -->
+  <dialog id="product-modal" class="modal" aria-labelledby="product-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="product-modal-title" class="modal-title">Add Product</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="product-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="product-form" class="modal-form" novalidate>
+        <input type="hidden" id="product-id-input">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="product-sku-input" class="field-label">SKU <span aria-hidden="true">*</span></label>
+            <input type="text" id="product-sku-input" class="input" required maxlength="30" placeholder="e.g. FR-SH-010" data-error="product-sku-error">
+            <span id="product-sku-error" class="error-msg">Please enter a unique SKU.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-name-input" class="field-label">Product Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="product-name-input" class="input" required minlength="2" maxlength="80" placeholder="e.g. Tailored Linen Shirt" data-error="product-name-error">
+            <span id="product-name-error" class="error-msg">Please enter a product name (at least 2 characters).</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-category-input" class="field-label">Category <span aria-hidden="true">*</span></label>
+            <select id="product-category-input" class="input select-input" required data-error="product-category-error">
+              <option value="">Select category</option>
+              <option value="Shirts">Shirts</option>
+              <option value="Pants">Pants</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+            <span id="product-category-error" class="error-msg">Please choose a category.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-size-input" class="field-label">Size <span aria-hidden="true">*</span></label>
+            <input type="text" id="product-size-input" class="input" required maxlength="20" list="size-suggestions" placeholder="e.g. M, L, 32, One Size" data-error="product-size-error">
+            <datalist id="size-suggestions">
+              <option value="XS"></option>
+              <option value="S"></option>
+              <option value="M"></option>
+              <option value="L"></option>
+              <option value="XL"></option>
+              <option value="30"></option>
+              <option value="32"></option>
+              <option value="34"></option>
+              <option value="One Size"></option>
+            </datalist>
+            <span id="product-size-error" class="error-msg">Please enter a size.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-color-input" class="field-label">Color <span aria-hidden="true">*</span></label>
+            <input type="text" id="product-color-input" class="input" required maxlength="30" placeholder="e.g. Ivory, Charcoal, Sand" data-error="product-color-error">
+            <span id="product-color-error" class="error-msg">Please enter a color.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-price-input" class="field-label">Unit Price ($) <span aria-hidden="true">*</span></label>
+            <input type="number" id="product-price-input" class="input" required min="0.01" step="0.01" placeholder="0.00" data-error="product-price-error">
+            <span id="product-price-error" class="error-msg">Price must be greater than $0.00.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-stock-input" class="field-label">Stock Quantity <span aria-hidden="true">*</span></label>
+            <input type="number" id="product-stock-input" class="input" required min="0" step="1" placeholder="0" data-error="product-stock-error">
+            <span id="product-stock-error" class="error-msg">Stock must be a whole number (0 or greater).</span>
+          </div>
+
+          <div class="form-field">
+            <label for="product-image-preset" class="field-label">Preset Garment Illustration</label>
+            <select id="product-image-preset" class="input select-input">
+              <option value="assets/images/shirt-linen.svg">Ivory Linen Shirt</option>
+              <option value="assets/images/shirt-oxford.svg">Charcoal Oxford Shirt</option>
+              <option value="assets/images/shirt-silk.svg">Champagne Silk Blouse</option>
+              <option value="assets/images/shirt-polo.svg">Olive Knit Polo</option>
+              <option value="assets/images/pants-chino.svg">Sand Tailored Chinos</option>
+              <option value="assets/images/pants-trouser.svg">Onyx Pleated Trousers</option>
+              <option value="assets/images/pants-denim.svg">Indigo Selvedge Denim</option>
+              <option value="assets/images/acc-belt.svg">Leather Gold-Buckle Belt</option>
+              <option value="assets/images/acc-tote.svg">Canvas &amp; Leather Tote</option>
+              <option value="assets/images/acc-sunglasses.svg">Atelier Sunglasses</option>
+              <option value="assets/images/acc-scarf.svg">Cashmere Blend Scarf</option>
+              <option value="assets/images/placeholder-garment.svg">Classic Hanger Placeholder</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="product-image-url" class="field-label">Or Custom Image URL / Upload</label>
+            <div class="image-input-row">
+              <input type="text" id="product-image-url" class="input" placeholder="assets/images/shirt-linen.svg or https://...">
+              <label for="product-image-file" class="btn btn-outline btn-sm upload-label">
+                Upload File
+                <input type="file" id="product-image-file" accept="image/*" class="visually-hidden">
+              </label>
+            </div>
+            <div class="image-preview-strip">
+              <img id="product-image-preview" src="assets/images/shirt-linen.svg" alt="Selected garment preview" width="64" height="48">
+              <span class="hint-text">Select a studio illustration, paste an image URL, or upload a local photo.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-dialog="product-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="product-submit-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Product Details Dialog -->
+  <dialog id="product-detail-modal" class="modal" aria-labelledby="product-detail-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 id="product-detail-title" class="modal-title">Product Details</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="product-detail-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="product-detail-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-dialog="product-detail-modal">Close</button>
+        <button type="button" class="btn btn-primary" id="product-detail-edit-btn">Edit Product</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit Customer Dialog -->
+  <dialog id="customer-modal" class="modal" aria-labelledby="customer-modal-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 id="customer-modal-title" class="modal-title">Add Customer</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="customer-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="customer-form" class="modal-form" novalidate>
+        <input type="hidden" id="customer-id-input">
+        <div class="form-stack">
+          <div class="form-field">
+            <label for="customer-name-input" class="field-label">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="customer-name-input" class="input" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Amaya Fernando" data-error="customer-name-error">
+            <span id="customer-name-error" class="error-msg">Please enter the customer's full name (at least 2 characters).</span>
+          </div>
+
+          <div class="form-field">
+            <label for="customer-phone-input" class="field-label">Phone Number <span aria-hidden="true">*</span></label>
+            <input type="tel" id="customer-phone-input" class="input" required pattern="^[+0-9\s\-()]{7,20}$" autocomplete="tel" placeholder="e.g. +94 77 456 7890" data-error="customer-phone-error">
+            <span id="customer-phone-error" class="error-msg">Please enter a valid phone number (7–20 digits/characters).</span>
+          </div>
+
+          <div class="form-field">
+            <label for="customer-email-input" class="field-label">Email Address <span aria-hidden="true">*</span></label>
+            <input type="email" id="customer-email-input" class="input" required autocomplete="email" placeholder="e.g. amaya@example.com" data-error="customer-email-error">
+            <span id="customer-email-error" class="error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="customer-address-input" class="field-label">Address <span aria-hidden="true">*</span></label>
+            <textarea id="customer-address-input" class="input textarea-input" rows="2" required minlength="4" maxlength="200" autocomplete="street-address" placeholder="e.g. 42 Park Street, Colombo 02" data-error="customer-address-error"></textarea>
+            <span id="customer-address-error" class="error-msg">Please enter a valid street address.</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-dialog="customer-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="customer-submit-btn">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Customer Details Dialog -->
+  <dialog id="customer-detail-modal" class="modal" aria-labelledby="customer-detail-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 id="customer-detail-title" class="modal-title">Customer Profile</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="customer-detail-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="customer-detail-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-dialog="customer-detail-modal">Close</button>
+        <button type="button" class="btn btn-primary" id="customer-detail-edit-btn">Edit Customer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Edit Order Dialog -->
+  <dialog id="order-edit-modal" class="modal" aria-labelledby="order-edit-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="order-edit-title" class="modal-title">Edit Order</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="order-edit-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="order-edit-form" class="modal-form" novalidate>
+        <input type="hidden" id="order-edit-id-input">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="order-edit-customer" class="field-label">Customer</label>
+            <select id="order-edit-customer" class="input select-input"></select>
+          </div>
+          <div class="form-field">
+            <label for="order-edit-status" class="field-label">Order Status</label>
+            <select id="order-edit-status" class="input select-input">
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="order-edit-items-section">
+          <div class="order-edit-items-header">
+            <h3 class="subsection-title">Order Line Items</h3>
+            <div class="order-add-item-bar">
+              <label for="order-add-product-select" class="visually-hidden">Add product to order</label>
+              <select id="order-add-product-select" class="input select-input"></select>
+              <button type="button" class="btn btn-outline btn-sm" id="order-add-product-btn">+ Add Item</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table data-table-compact">
+              <caption class="visually-hidden">Edit quantities of purchased items</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Unit Price</th>
+                  <th scope="col">Available</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Line Total</th>
+                  <th scope="col">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="order-edit-items-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="order-edit-summary-grid">
+          <div class="discount-box">
+            <span class="field-label">Order Discount</span>
+            <div class="discount-controls">
+              <select id="order-edit-discount-type" class="input select-input" aria-label="Order discount type">
+                <option value="percent">Percentage (%)</option>
+                <option value="fixed">Fixed ($)</option>
+              </select>
+              <input type="number" id="order-edit-discount-value" class="input" min="0" step="0.01" value="0" aria-label="Order discount value">
+            </div>
+          </div>
+
+          <dl class="totals-summary">
+            <div class="totals-row">
+              <dt>Subtotal</dt>
+              <dd id="order-edit-subtotal">$0.00</dd>
+            </div>
+            <div class="totals-row">
+              <dt>Discount</dt>
+              <dd id="order-edit-discount-amt" class="text-gold">-$0.00</dd>
+            </div>
+            <div class="totals-row totals-grand">
+              <dt>Final Total</dt>
+              <dd id="order-edit-total">$0.00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="inline-error" id="order-edit-error" role="alert" hidden></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-dialog="order-edit-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Order Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Order Details & Printable Receipt Dialog -->
+  <dialog id="receipt-modal" class="modal" aria-labelledby="receipt-modal-title">
+    <div class="modal-card modal-md receipt-modal-card">
+      <div class="modal-header no-print">
+        <h2 id="receipt-modal-title" class="modal-title">Order Receipt</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="receipt-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body receipt-modal-body">
+        <article id="receipt-printable" class="receipt-sheet" aria-label="Printable sales receipt"></article>
+      </div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn btn-outline" data-close-dialog="receipt-modal">Close</button>
+        <button type="button" class="btn btn-gold" id="print-receipt-btn">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print Receipt</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-modal" class="modal" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-dialog="confirm-modal" aria-label="Close dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-dialog="confirm-modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-modal-action-btn">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Live Announcer & Toast Notifications -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <!-- Application Scripts (ordered for file:// and GitHub Pages compatibility) -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/customers.js"></script>
+  <script defer src="js/pos.js"></script>
+  <script defer src="js/orders.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/reports.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
